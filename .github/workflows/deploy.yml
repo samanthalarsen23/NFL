@@ -1,0 +1,50 @@
+name: Check and deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:            # lets you run it manually from the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  check:                        # CI: runs first, and a failure here stops the deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Home page exists
+        run: test -f index.html
+
+      - name: Python scripts have no syntax errors
+        run: python -m py_compile *.py
+
+      - name: Charts referenced by the pages exist
+        run: |
+          missing=0
+          for f in $(grep -ohE 'images/[A-Za-z0-9_./-]+\.(png|jpg|svg)' *.html | sort -u); do
+            [ -f "$f" ] || { echo "Missing image: $f"; missing=1; }
+          done
+          exit $missing
+
+  deploy:                       # CD: publishes the site
+    needs: check
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
