@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Canabis use and personality: an end-to-end ML project</title>
+<title>Will The Seattle Seahawks Pass or Run The Ball?</title>
 <style>:root{
   --page:#e2f5f4; --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
   --hair:#e1e0d9; --blue:#2a78d6; --orange:#eb6834; --code-bg:#f4f3ef;
@@ -149,7 +149,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 .code pre .vm { color: #19177C } /* Name.Variable.Magic */
 .code pre .il { color: #666 } /* Literal.Number.Integer.Long */</style></head>
 <body><main><section class="md"><div style="background:#91e79b;color:#f0efec;padding:30px 34px 26px;border-radius:14px;border-bottom:6px solid #2a78d6;font-family:system-ui,-apple-system,'Segoe UI',sans-serif">
-<div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#0362d7;margin-bottom:8px">Machine learning project · classification</div>
+<div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#0362d7;margin-bottom:8px">Machine learning project</div>
 <div style="font-size:32px;line-height:1.18;font-weight:700;color:#1c217c;margin-bottom:10px">Will the Seattle Seahawks pass or run the ball?</div>
 <div style="font-size:15px;line-height:1.55;color:#0362d7;max-width:760px">Training an MLP Neural Network and interpreting the results.</div>
 </div>
@@ -180,7 +180,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
 <p> I one hot encoded down and qtr, and changed the play_type column into "is_pass." This will be my target variable, either 1 or 0. I also added a new column, plays_in_drive, by grouping the data on game_id and drive. This is because I am using past data to predict my target.</p>
 </section>
- <section><h2>Algorithm</h2>
+ <section class="md"><h2>Algorithm</h2>
 <p>I chose to use a Multi Level Perceptron (MLP) Neural Network. MLPs utilize backpropagation, allowing them to learn from their mistakes and use nonlinear patterns.  </p>
 </section>
 
@@ -188,7 +188,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <p>I also trained a simple logistic regression model to compare it to my more-complex MLP.</p>
 
 
-<h2>Train / Validation / Test split</h2></section>
+<section class="md"><h2>Train / Validation / Test split</h2></section>
 
 </pre></div></details><pre class="out-text">train: 2977    |    validation: 2012    |     test: 2618</pre></section>
 <section class="md"><p>I am interested in whether data from the Pete Carroll coaching era (2010-2023) can be used to predict plays in the Mike Macdonald era (2024-). Because of that, I fitted my model on years 2017-2021, validated that training on 2022-2023, and finally tested it on 2024-2026 (through week 11).</p>
